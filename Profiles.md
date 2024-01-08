@@ -2,10 +2,12 @@ Note:
 - If a value is missing in the profile, the default value is used.
 - All default values are subject to change at any time. If a specific value is required, it should be specified in the profile.
 - Default values for crossing factors and cost factors are not listed here, but exist (see [search_profile.h](https://github.com/motis-project/ppr/blob/master/include/ppr/routing/search_profile.h)). They are also subject to change at any time. It is strongly recommended to always specify *all* values in a profile.
+
 ## Profile
+
 | Field | Type | Unit | Default | Description |
 | ---- | ---- | ---- | ---- | ---- |
-| walking_speed | double | m/s | 1.4 | Walking speed |
+| walking_speed | double | m/s | 1.4 | Walking speed. This is used to calculate the base duration for each used edge (`distance / walking_speed`). Depending on the edge type, the duration of a cost factor may be added to calculate the total duration. |
 | duration_limit | double | s | 3600 | Maximum route duration |
 | max_crossing_detour_primary | int | m | 300 | An unmarked crossing over a primary road can only be used if there is no alternative route to get to the other side of the road that is shorter than this detour value and that doesn't use unmarked crossings. This prevents using unmarked crossings next to marked crossings. |
 | max_crossing_detour_secondary | int | m | 200 | Same as max_crossing_detour_primary, but for crossing secondary roads |
