@@ -85,6 +85,7 @@ Examples:
 | Stairs, 10 steps | 5, 2, 0 | `5 + 2 * 10 + 0 * 10 * 10 = 25` |
 | Stairs, 10 steps | 5, 2, 1 | `5 + 2 * 10 + 1 * 10 * 10 = 125` |
 
+**Note:** The duration based on the walk duration and length of the edge is always included in the edge cost. The cost factor can be used to add additional time (or accessibility values), typically waiting time (using the first entry of the cost coefficient). Accessibility values must be specified using cost coefficients, as there is no base accessibility cost.
 
 ## Door Type Factors
 
