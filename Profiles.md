@@ -60,11 +60,12 @@ A crossing factor has the following fields:
 
 A cost factor has the following fields:
 
+
 | Field | Type | Unit | Default | Description |
 | ---- | ---- | ---- | ---- | ---- |
 | duration | Cost Coefficients | s | 0, 0, 0 | Duration cost |
 | accessibility | Cost Coefficients |  | 0, 0, 0 | Accessibility cost |
-| allowed | string |  | `allowed` | One of:<br>- `allowed` (or `true`)<br>- `penalized`<br>- `forbidden` (or `false`) |
+| allowed | string |  | `allowed` | One of:<br>- `allowed` (or `true`): Edge can be used<br>- `penalized`: Edge can be used, but the penalty values (below) are applied<br>- `forbidden` (or `false`): Edge can't be used |
 | duration_penalty | double | s | 0 | Duration penalty cost. Only used when allowed is set to penalized. This value is not added to the route duration, but only added to an internal penalized route duration (which also includes the regular duration) that is used for pareto dominance together with the penalized route accessibility. |
 | accessibility_penalty | double |  | 0 | Accessibility penalty cost. Only used when allowed is set to penalized. See duration_penalty.  |
 
