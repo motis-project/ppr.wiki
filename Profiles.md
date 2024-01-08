@@ -63,7 +63,7 @@ A cost factor has the following fields:
 | duration | Cost Coefficients | s | 0, 0, 0 | Duration cost |
 | accessibility | Cost Coefficients |  | 0, 0, 0 | Accessibility cost |
 | allowed | string |  | `allowed` | One of:<br>- `allowed` (or `true`)<br>- `penalized`<br>- `forbidden` (or `false`) |
-| duration_penalty | double | s | 0 | Duration penalty cost. Only used when allowed is set to penalized. This value is not added to the route duration, but only added to an internal penalized route duration (which also includes the regular duration), which is used in a post-processing dominance step together with the penalized accessibility. |
+| duration_penalty | double | s | 0 | Duration penalty cost. Only used when allowed is set to penalized. This value is not added to the route duration, but only added to an internal penalized route duration (which also includes the regular duration) that is used for pareto dominance together with the penalized route accessibility. |
 | accessibility_penalty | double |  | 0 | Accessibility penalty cost. Only used when allowed is set to penalized. See duration_penalty.  |
 
 Cost coefficients are given as an array with up to 3 double values. Missing entries are set to the default values.
