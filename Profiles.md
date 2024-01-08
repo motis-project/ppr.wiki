@@ -66,10 +66,22 @@ A cost factor has the following fields:
 | duration_penalty | double | s | 0 | Duration penalty cost. Only used when allowed is set to penalized. This value is not added to the route duration, but only added to an internal penalized route duration (which also includes the regular duration) that is used for pareto dominance together with the penalized route accessibility. |
 | accessibility_penalty | double |  | 0 | Accessibility penalty cost. Only used when allowed is set to penalized. See duration_penalty.  |
 
+### Cost Coefficients
+
 Cost coefficients are given as an array with up to 3 double values. Missing entries are set to the default values.
 - The first entry is a constant that is added to the total route cost whenever a matching edge (e.g. an unmarked crossing over a primary road) is used.
 - The second entry is multiplied by a suitable cost value of the edge, usually the length in meters or the number of steps for stairs. If no suitable cost value exists (e.g. for doors), the given value is multiplied by 1. The resulting value is added to the total route cost.
 - The third entry is multiplied with the squared cost value of the edge and added to the total route cost.
+
+Examples:
+
+| Edge | Cost Coefficients | Edge cost (duration or accessibility) |
+| ---- | ---- | ---- |
+| Crossing, length = 5m | 60, 0, 0 | `60 + 0 * 5 + 0 * 5 * 5 = 60` |
+| Crossing, length = 5m | 60, 1, 0 | `60 + 1 * 5 + 0 * 5 * 5 = 65` |
+| Stairs, 10 steps | 5, 2, 0 | `5 + 2 * 10 + 0 * 10 * 10 = 25` |
+| Stairs, 10 steps | 5, 2, 1 | `5 + 2 * 10 + 1 * 10 * 10 = 125` |
+
 
 ## Door Type Factors
 
