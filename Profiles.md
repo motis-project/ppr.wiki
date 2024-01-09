@@ -2,6 +2,7 @@ Note:
 - If a value is missing in the profile, the default value is used.
 - All default values are subject to change at any time. If a specific value is required, it should be specified in the profile.
 - Default values for crossing factors and cost factors are not listed here, but exist (see [search_profile.h](https://github.com/motis-project/ppr/blob/master/include/ppr/routing/search_profile.h)). They are also subject to change at any time. It is strongly recommended to always specify *all* values in a profile.
+- Unless otherwise noted all numeric values must be >= 0.
 
 ## Profile
 
@@ -15,7 +16,7 @@ Note:
 | max_crossing_detour_residential | int | m | 100 | Same as max_crossing_detour_primary, but for crossing residential roads |
 | max_crossing_detour_service | int | m | 0 | Same as max_crossing_detour_primary, but for crossing service roads |
 | min_required_width | double | m | 0 | Minimum width. Ways, doors etc. can't be used if they have a known width smaller than this value. Set to 0 to disable. Maximum possible value is currently 2.55m. |
-| min_allowed_incline | int8 | % | -128 | Ways that have a known incline value lower than this value can't be used. |
+| min_allowed_incline | int8 | % | -128 | Ways that have a known incline value lower than this value can't be used. This value can be negative. |
 | max_allowed_incline | int8 | % | 127 | Ways that have a known incline value larger than this value can't be used. |
 | wheelchair | bool |  | false | Whether the user is using a wheelchair. If set to true, ways that are not wheelchair compatible can't be used. |
 | stroller | bool |  | false | Whether the user has a stroller. If set to true, ways that are not stroller compatible can't be used. |
