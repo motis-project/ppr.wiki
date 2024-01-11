@@ -20,6 +20,8 @@ Note:
 | max_allowed_incline | int8 | % | 127 | Ways that have a known incline value larger than this value can't be used. |
 | wheelchair | bool |  | false | Whether the user is using a wheelchair. If set to true, ways that are not wheelchair compatible can't be used. |
 | stroller | bool |  | false | Whether the user has a stroller. If set to true, ways that are not stroller compatible can't be used. |
+| max_free_street_crossing_distance | double | m | 30 | If set to a value > 0, crossing a street is free (i.e. the costs of the crossing cost factor are not applied, only the allowed check is performed) if the previous street crossed has the same name and the distance to the last street crossing is less than this value. |
+| max_free_rail_tram_crossing_distance | double | m | 15 | If set to a value > 0, crossing a rail or tram track is free if the distance to the previous rail or tram track crossing is less than this value.  |
 | round_distance | double | m | 0 | If set to a value > 0, route distances are rounded to multiples of this value (i.e. `round(distance / round_distance) * round_distance`). |
 | round_duration | double | s | 0 | If set to a value > 0, route durations are rounded to multiples of this value (i.e. `round(duration / round_duration) * round_duration`). E.g. with round_distance = 60, routes with a duration of 100s and 130s would both be rounded to 120s. |
 | round_accessibility | double |  | 0 | Same as round_duration, but for the accessibility value instead of the duration. |
